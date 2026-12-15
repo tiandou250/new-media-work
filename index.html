@@ -17,7 +17,7 @@
   --fs:"FangSong","FangSong_GB2312","STFangsong","仿宋","Noto Serif SC",serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{-webkit-font-smoothing:antialiased; scroll-behavior:smooth}
+html{-webkit-font-smoothing:antialiased; scroll-behavior:smooth; overflow-x:hidden}
 body{
   background:var(--paper); color:var(--ink);
   font-family:var(--fs); font-weight:600;
@@ -40,6 +40,7 @@ a{color:inherit}
   transition:width .4s cubic-bezier(.2,.8,.3,1)}
 .bar nav a:hover,.bar nav a.on{color:#F7F5F0}
 .bar nav a.on::after{width:100%}
+.bar.dark{background:linear-gradient(180deg, rgba(247,245,240,.97) 62%, rgba(247,245,240,0)); padding-bottom:40px}
 .bar.dark nav a{color:var(--ink3)}
 .bar.dark nav a:hover,.bar.dark nav a.on{color:var(--ink)}
 
@@ -96,7 +97,7 @@ a{color:inherit}
 .wrap{max-width:1200px; margin:0 auto; padding:0 52px}
 .wrap.narrow{max-width:880px}
 section{position:relative}
-.sec-tag{font-size:17px; letter-spacing:.44em; color:var(--ink3); margin-bottom:46px;
+.sec-tag{font-size:15px; letter-spacing:.06em; color:var(--ink3); margin-bottom:46px;
   display:flex; align-items:center; gap:24px; font-weight:600}
 .sec-tag::after{content:""; flex:1; height:1.2px; background:var(--line);
   transform:scaleX(0); transform-origin:left; transition:transform 1.5s cubic-bezier(.16,.84,.44,1) .2s}
@@ -114,7 +115,6 @@ p b{color:var(--ink)}
 .intro{padding:200px 0 150px}
 .intro .first{font-size:clamp(26px,3vw,36px); line-height:1.9; color:var(--ink); max-width:1000px;
   margin-bottom:50px; font-weight:600}
-.intro .first::first-letter{float:left; font-size:4.4em; line-height:.86; padding:.1em .18em 0 0; color:var(--zhu)}
 .intro .body{max-width:820px; margin-left:auto}
 
 .fullimg{position:relative; height:88vh; min-height:500px; overflow:hidden}
@@ -153,7 +153,7 @@ p b{color:var(--ink)}
 .era.in .era-img::after{transform:scaleY(0)}
 .era-txt .yr{font-size:64px; line-height:1; color:var(--zhu); font-variant-numeric:tabular-nums; margin-bottom:10px}
 .era-txt .yr .u{font-size:.26em; color:var(--ink3); margin-left:8px}
-.era-txt .lb{font-size:15px; letter-spacing:.3em; color:var(--ink3); margin-bottom:24px}
+.era-txt .lb{font-size:15px; letter-spacing:.06em; color:var(--ink3); margin-bottom:24px}
 .era-txt .hh{font-size:clamp(24px,2.6vw,32px); line-height:1.5; margin-bottom:18px}
 .era-txt p{font-size:18px; line-height:1.95; margin-bottom:0}
 .era-txt .bar{margin-top:28px; height:6px; background:rgba(23,21,18,.1); position:relative}
@@ -259,7 +259,7 @@ p b{color:var(--ink)}
 .play-in{background:var(--ink); color:var(--paper); padding:80px 70px; position:relative; overflow:hidden}
 .play-in::before{content:""; position:absolute; right:-120px; top:-120px; width:440px; height:440px;
   border:1px solid rgba(247,245,240,.07); border-radius:50%}
-.play .lb{font-size:15px; letter-spacing:.42em; color:rgba(247,245,240,.5); font-weight:600}
+.play .lb{font-size:15px; letter-spacing:.08em; color:rgba(247,245,240,.5); font-weight:600}
 .play h3{font-size:clamp(32px,4.2vw,56px); line-height:1.36; font-weight:600; margin:24px 0 40px; color:var(--paper)}
 .yr-in{width:100%; -webkit-appearance:none; height:40px; background:transparent; cursor:pointer; margin:12px 0 8px}
 .yr-in::-webkit-slider-runnable-track{height:1.6px; background:rgba(247,245,240,.3)}
@@ -293,7 +293,7 @@ p b{color:var(--ink)}
 
 footer{padding:0 0 120px}
 .foot{border-top:1px solid var(--line); padding-top:44px; font-size:15px; color:var(--ink3); line-height:2}
-.foot h4{font-size:13px; letter-spacing:.36em; color:var(--ink2); margin-bottom:20px}
+.foot h4{font-size:14px; letter-spacing:.08em; color:var(--ink2); margin-bottom:20px}
 .foot ol{padding-left:24px}
 .foot li{margin-bottom:8px}
 .foot .note{margin-top:30px; font-size:14px; line-height:2}
@@ -431,7 +431,7 @@ footer{padding:0 0 120px}
   .scroll-hint i{height:42px}
   .bar{padding:14px 18px}
   .bar nav{gap:16px; font-size:12.5px; letter-spacing:.08em}
-  .sec-tag{font-size:12.5px; letter-spacing:.3em; margin-bottom:28px; gap:14px}
+  .sec-tag{font-size:12.5px; letter-spacing:.06em; margin-bottom:28px; gap:14px}
   h2{font-size:clamp(30px,8vw,46px); line-height:1.32; margin-bottom:24px}
   .lede{font-size:18.5px; line-height:1.8; margin-bottom:24px}
   .intro{padding:110px 0 76px}
@@ -508,6 +508,42 @@ footer{padding:0 0 120px}
   .foot ol li{margin-bottom:10px; line-height:1.75}
 }
 
+
+/* ================= v2：3D 教室视窗 ================= */
+.sub-h{font-size:clamp(28px,3.6vw,46px); line-height:1.4; margin-bottom:28px}
+.sub-h em{font-style:normal; color:var(--zhu)}
+.c3d{position:relative}
+.c3d-top{display:flex; justify-content:space-between; align-items:flex-end; gap:36px; margin-bottom:24px}
+.c3d-title{font-size:clamp(24px,2.6vw,34px); line-height:1.4; margin:0 0 10px; font-weight:600}
+.c3d-sub{font-size:17px; color:var(--ink2); max-width:620px; margin:0; line-height:1.8}
+.c3d-readout{text-align:right; white-space:nowrap}
+.c3d-readout .y{display:block; font-size:15px; letter-spacing:.03em; color:var(--ink3)}
+.c3d-readout .b{display:block; font-size:14px; color:var(--ink3); margin-top:2px}
+.c3d-readout b{font-size:34px; color:var(--zhu); font-variant-numeric:tabular-nums; line-height:1.1}
+.c3d-stage{position:relative; height:clamp(330px,45vw,540px); background:#E4DBCB; border:1px solid var(--line);
+  overflow:hidden; cursor:grab; touch-action:pan-y; user-select:none}
+.c3d-stage.dragging{cursor:grabbing}
+.c3d-stage canvas{display:block; width:100%; height:100%}
+.c3d-hint{position:absolute; right:14px; bottom:10px; font-size:12px; color:rgba(23,21,18,.42); pointer-events:none}
+.c3d-ctrl{display:flex; align-items:flex-start; gap:26px; margin-top:22px; flex-wrap:wrap}
+.c3d-btns{display:flex; flex-wrap:wrap; gap:8px}
+.c3d-btns button{font-family:inherit; font-weight:600; font-size:15px; color:var(--ink3);
+  background:transparent; border:1px solid var(--line); padding:9px 15px; cursor:pointer; transition:all .3s; line-height:1.4}
+.c3d-btns button:hover{color:var(--ink); border-color:var(--ink)}
+.c3d-btns button.on{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.c3d-cap{flex:1; min-width:260px; font-size:16px; line-height:1.75; color:var(--ink2)}
+@media (max-width:900px){
+  .sub-h{font-size:24px; margin-bottom:18px}
+  .c3d-top{flex-direction:column; align-items:flex-start; gap:12px}
+  .c3d-readout{text-align:left}
+  .c3d-readout b{font-size:28px}
+  .c3d-stage{height:300px}
+  .c3d-ctrl{flex-direction:column; gap:14px}
+  .c3d-btns button{font-size:13.5px; padding:8px 12px}
+  .c3d-cap{font-size:15px; min-width:0}
+  .c3d-hint{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -540,51 +576,43 @@ footer{padding:0 0 120px}
 
 <section class="intro" id="intro">
   <div class="wrap">
-    <div class="sec-tag rv">引 言</div>
-    <p class="first rv">2025 年出生的中国人，装得下一整个香港。</p>
-    <div class="file rv" style="margin-top:0">
-      <div class="h">一 组 换 算</div>
-      <div class="c">
-        792 万 ≈ 香港全部人口（约 750 万）<br>
-        792 万 ≈ 南京加苏州的新生儿总和的两倍<br>
-        而 1996 年，中国一年出生 2067 万——相当于每年多出一个澳大利亚。
-      </div>
-    </div>
-    <p class="rv">三十年前，中国一年出生两千多万人。今天，这个数字是七百九十二万。</p>
+    <div class="sec-tag rv">引言</div>
+    <p class="first rv">2025 年，全国出生了 792 万个孩子。三十年前，这个数字是 2067 万。</p>
+    <p class="rv">792 万人大概相当于香港的全部人口。1996 年那 2067 万人，比今天整个澳大利亚的人口还要多出一截。</p>
     <div class="body">
-      <p class="rv">这中间不是一条平滑的斜线。有过两次反弹，每一次都被写成「拐点」，每一次都在一年内被推翻。</p>
-      <p class="rv">而这三十年里，另一条线一直在往上走：高校毕业生从不到一百万，涨到了一千二百七十万。</p>
-      <p class="rv">两条线正在交叉。交叉点之后，是一连串具体的问题——幼儿园的小椅子、小学的教室、大学的招生计划、招聘会上的展位，以及这些系统背后，按人口规模设计好的那套账。</p>
+      <p class="rv">这条曲线并不是匀速往下走的。2016 年全面二孩落地，出生人数回升到 1883 万；2024 年又回升了 52 万，被不少人当成「止跌」。两次回升都没撑过一年。</p>
+      <p class="rv">与此同时，另一条线一直在往上走：2008 年全国高校毕业生 559 万，2026 年到了 1270 万。</p>
+      <p class="rv">两条线交叉之后，问题落到很具体的地方：幼儿园的小椅子、小学的教室、大学的招生名额、招聘会上的展位，还有这一整套按人口规模配起来的校舍、编制和预算。</p>
     </div>
   </div>
 </section>
 
 <figure class="fullimg" id="fimg1">
   <img loading="lazy" decoding="async" src="assets/img/kinder_rural.webp" alt="湖南一所乡村幼儿园">
-  <figcaption class="fcap">湖南一所乡镇中心幼儿园。<b>2025 年出生的 792 万人，2028 年入园；2016 年出生的 1883 万人，2022 年入园。</b>同一学段的生源，六年间少了 58%。</figcaption>
+  <figcaption class="fcap">湖南一所乡镇中心幼儿园。2016 年全国出生 1883 万人，这一批孩子 2022 年入园；2025 年出生的只有 792 万，2028 年入园时，同一学段的生源少了近六成。</figcaption>
 </figure>
 
 <section id="thirty" data-bg="#F7F5F0">
   <div class="wrap" style="padding-top:150px">
-    <div class="sec-tag rv">壹 · 三 十 年</div>
-    <h2 class="rv">一条走了三十年<em>向下的线</em></h2>
-    <p class="lede rv">1996 年，全国出生 2067 万人。2025 年，792 万。三十年间减少了 61.7%。</p>
+    <div class="sec-tag rv">01　三十年</div>
+    <h2 class="rv">三十年，少了 <em>1275 万人</em></h2>
+    <p class="lede rv">1996 年全国出生 2067 万人，2025 年 792 万人，降幅 61.7%。中间有过两次回升，2016 年一次，2024 年一次，都没能延续。</p>
   </div>
 
   <div class="wrap block">
     <div class="chartbox rv">
       <div class="chart h520" id="c1"></div>
       <div class="detail" id="d1"></div>
-      <div class="hint">滚轮缩放、按住拖动可查看任意区间；点击折线上的圆点看当年数据</div>
-      <div class="src">1996–2025 年全国出生人口（万人）。中途两次回升：2016 年（全面二孩）与 2024 年（疫情补偿 + 龙年），均在一年内回落。数据：国家统计局</div>
+      <div class="hint">滚轮缩放、按住拖动可以看任意一段；点折线上的圆点，看那一年的数据</div>
+      <div class="src">1996–2025 年全国出生人口（万人）。2016 年回升到 1883 万，2024 年回升 52 万，2025 年跌到 792 万，比 2023 年的谷底还低 110 万。数据：国家统计局</div>
     </div>
   </div>
 
   <div class="wrap">
     <div class="bignums">
       <div class="rv"><div class="n red"><span class="nv" data-n="61.7" data-dec="1">0</span><span class="u">%</span></div><div class="l">三十年间出生人口的降幅</div></div>
-      <div class="rv"><div class="n">36<span class="u">万个班</span></div><div class="l">十年少掉的 1091 万个孩子，按 30 人一班折算</div></div>
-      <div class="rv"><div class="n">1.01</div><div class="l">总和生育率，更替水平为 2.1</div></div>
+      <div class="rv"><div class="n">36<span class="u">万个班</span></div><div class="l">2016 年与 2025 年相差的 1091 万人，按 30 人一班折算</div></div>
+      <div class="rv"><div class="n">1.01</div><div class="l">总和生育率，更替水平是 2.1</div></div>
     </div>
   </div>
 
@@ -592,27 +620,57 @@ footer{padding:0 0 120px}
     <div class="chartbox rv">
       <div class="chart h360" id="c2"></div>
       <div class="detail" id="d2"></div>
-      <div class="hint">点击任意柱形，查看那一年的来龙去脉</div>
-      <div class="src">近十年出生人口（万人）。2024 年回升 52 万，2025 年下跌 162 万，比 2023 年的谷底还低 110 万。数据：国家统计局</div>
+      <div class="hint">点任意柱形，看那一年的数据和前后变化</div>
+      <div class="src">2016–2025 年出生人口（万人）。2024 年回升 52 万，2025 年下降 162 万。数据：国家统计局</div>
     </div>
   </div>
 </section>
 
 <section class="era-intro" id="era" data-bg="#EDE8DE">
   <div class="wrap">
-    <div class="sec-tag rv">贰 · 四 间 教 室</div>
-    <h2 class="rv">同样的一间教室，<em>装的人不一样了</em></h2>
-    <p class="lede rv">下面四张照片，来自四个不同的年份，都是真实的学校影像——从「二部制」时代，到今天正在空下来的教室。</p>
+    <div class="sec-tag rv">02　教室</div>
+    <h2 class="rv">同一间教室，<em>坐的人不一样了</em></h2>
+    <p class="lede rv">先看一个 60 个座位的教室模型，按各年出生人口折算学生人数。再往下，是四个年份的真实学校照片。</p>
   </div>
 
-  <div class="wrap eras">
+  <div class="wrap" style="padding-top:18px">
+    <div class="c3d rv" id="c3d">
+      <div class="c3d-top">
+        <div>
+          <h3 class="c3d-title">点一个年份，看这间教室坐了多少人</h3>
+          <p class="c3d-sub">同一个 60 人班的座位数，按各年出生人口的比例折算。拖动画面可以稍微转动视角。</p>
+        </div>
+        <div class="c3d-readout">
+          <span class="y" id="c3dYear">1970 年代</span>
+          <span class="b"><b id="c3dSeat">60</b> / 60 个座位</span>
+        </div>
+      </div>
+      <div class="c3d-stage" id="c3dStage">
+        <canvas id="c3dCanvas" aria-label="不同年份教室内的学生密度示意"></canvas>
+        <div class="c3d-hint">← 按住拖动可转动视角 →</div>
+      </div>
+      <div class="c3d-ctrl">
+        <div class="c3d-btns" id="c3dBtns" role="tablist" aria-label="选择年份">
+          <button class="on" data-i="0" role="tab" aria-selected="true">1970 年代</button>
+          <button data-i="1" role="tab" aria-selected="false">2000</button>
+          <button data-i="2" role="tab" aria-selected="false">2016</button>
+          <button data-i="3" role="tab" aria-selected="false">2020</button>
+          <button data-i="4" role="tab" aria-selected="false">2025</button>
+        </div>
+        <div class="c3d-cap" id="c3dCap">1970 年代全国一年出生两千多万人。60 个座位坐满，不少学校还要分上下午两批上课。</div>
+      </div>
+      <div class="src">学生人数按当年出生人口与 1970 年代的比值折算，教室和人物为示意绘制，不是实景。</div>
+    </div>
+  </div>
+
+  <div class="wrap eras" style="padding-top:120px">
     <div class="era">
       <div class="era-img slide-l"><img loading="lazy" decoding="async" src="assets/img/pioneer.webp" alt="20世纪70年代的少先队入队仪式"></div>
       <div class="era-txt slide-r">
         <div class="yr">2000<span class="u">万+</span></div>
-        <div class="lb">2 0 世 纪 7 0 年 代</div>
-        <div class="hh">学校不够用，人要分两批上课</div>
-        <p>那十年，全国每年出生两千多万人。校舍、课桌、老师全部短缺，「二部制」——同一间教室上下午各用一次——在很多城市是常态。</p>
+        <div class="lb">1970 年代</div>
+        <div class="hh">校舍不够，学生分两批上课</div>
+        <p>1970 年代，全国一年出生两千多万人。校舍和老师都不够用，不少城市实行「二部制」：同一间教室，上午一批学生，下午换另一批。</p>
         <div class="bar"><i style="--w:100%"></i></div>
       </div>
     </div>
@@ -621,9 +679,9 @@ footer{padding:0 0 120px}
       <div class="era-img slide-r"><img loading="lazy" decoding="async" src="assets/img/tl_class1.webp" alt="一间中学教室，课桌上堆着试卷"></div>
       <div class="era-txt slide-l">
         <div class="yr">1202<span class="u">万</span></div>
-        <div class="lb">2 0 2 0</div>
-        <div class="hh">教室还满，但已经在减少</div>
-        <p>2020 年出生 1202 万，比上一年少 265 万——这是三十年来单年跌幅最大的一次。当时的学校还没感觉到，因为那批孩子要 2026 年才入学。</p>
+        <div class="lb">2020</div>
+        <div class="hh">教室里还看不出变化</div>
+        <p>2020 年出生 1202 万，比上一年少了 265 万，是那十年里降得最多的一年。当时学校还没什么感觉，这批孩子要到 2026 年才上小学。</p>
         <div class="bar"><i style="--w:57%"></i></div>
       </div>
     </div>
@@ -632,9 +690,9 @@ footer{padding:0 0 120px}
       <div class="era-img slide-l"><img loading="lazy" decoding="async" src="assets/img/prim2023.webp" alt="2023年，同溪小学"></div>
       <div class="era-txt slide-r">
         <div class="yr">902<span class="u">万</span></div>
-        <div class="lb">2 0 2 3</div>
-        <div class="hh">跌破千万之后的谷底</div>
-        <p>2023 年出生 902 万。同一年，全国幼儿园在园幼儿数比上一年减少 509 万，幼儿园数量减少 1.5 万所——缺口已经从产房走到了校门口。</p>
+        <div class="lb">2023</div>
+        <div class="hh">缺口到了幼儿园门口</div>
+        <p>2023 年出生 902 万。同一年，全国幼儿园在园幼儿比上年减少 509 万，幼儿园少了 1.5 万所。出生人口的下降，第一次变成了关停通知。</p>
         <div class="bar"><i style="--w:43%"></i></div>
       </div>
     </div>
@@ -643,59 +701,45 @@ footer{padding:0 0 120px}
       <div class="era-img slide-r"><img loading="lazy" decoding="async" src="assets/img/prim2024.webp" alt="2024年，北海侨港小学"></div>
       <div class="era-txt slide-l">
         <div class="yr">954<span class="u">万</span></div>
-        <div class="lb">2 0 2 4</div>
-        <div class="hh">一次回升，随后落得更低</div>
-        <p>2024 年回升到 954 万，被写成「止跌」。一年后是 792 万。按现在的校舍规模，这 792 万人 2031 年进小学时，将拥有比上一代多一倍的教室面积，和一半的同学。</p>
+        <div class="lb">2024</div>
+        <div class="hh">回升了一年，又落得更低</div>
+        <p>2024 年出生 954 万，比上一年多了 52 万，有媒体管这叫「止跌」。2025 年的数字是 792 万。按现在的校舍规模，他们 2031 年上小学时，人均教室面积会比上一代多出一倍，同学却少了一半。</p>
         <div class="bar"><i style="--w:45%"></i></div>
       </div>
     </div>
-  </div>
-
-  <div class="wrap narrow" style="padding-bottom:140px">
-    <table class="cmp rv">
-      <thead><tr><th>年份</th><th>出生人口</th><th>相对 70 年代</th><th>一个班的人数</th></tr></thead>
-      <tbody>
-        <tr><td>1970 年代</td><td class="big">2000 万+</td><td>100</td><td>60 人以上</td></tr>
-        <tr><td>2020</td><td class="big">1202 万</td><td>57</td><td>34 人</td></tr>
-        <tr><td>2023</td><td class="big">902 万</td><td>43</td><td>26 人</td></tr>
-        <tr><td>2025</td><td class="big">792 万</td><td>38</td><td>23 人</td></tr>
-      </tbody>
-    </table>
-    <div class="src">「一个班的人数」按 1:60 等比折算，为示意，非实际班级规模。数据：国家统计局</div>
   </div>
 </section>
 
 <section class="quote">
   <div class="q rv"><span class="mark">「</span>2024 年出生人口回升或只是昙花一现。<span class="mark">」</span></div>
-  <div class="c rv">—— 人口学者何亚福，2025 年 1 月。他的依据是三条：结婚登记人数在降、育龄妇女在减少、年轻一代生育意愿低迷。</div>
+  <div class="c rv">人口学者何亚福，2025 年 1 月。他当时的依据是：结婚登记人数在降，育龄妇女在减少，年轻一代的生育意愿低迷。</div>
 </section>
 
 <section id="three" data-bg="#F7F5F0">
   <div class="wrap" style="padding-top:150px">
-    <div class="sec-tag rv">叁 · 三 条 线</div>
-    <h2 class="rv">出生在降，结婚在降，<em>毕业在涨</em></h2>
-    <p class="lede rv">把三条线放进同一张图，以各自起点为 100 做指数化，会看到一把正在张开的剪刀。</p>
+    <div class="sec-tag rv">03　三条线</div>
+    <h2 class="rv">毕业在涨，<em>出生和结婚在降</em></h2>
+    <p class="lede rv">三组数据的单位不一样，起点也不一样：出生从 1996 年算，毕业从 2008 年，结婚从 2010 年。把它们各自换成以 100 为起点，看的是方向和速度。</p>
   </div>
 
   <div class="wrap block">
     <div class="chartbox rv">
       <div class="chart h520" id="c3"></div>
-      <div class="hint">点击图例可隐藏或显示某条线；滚轮缩放查看局部</div>
-      <div class="src">三条线的指数化对比（各自起点＝100）。出生 1996 年起，毕业 2008 年起，结婚 2010 年起——起点不同，只比较方向与斜率。数据：<a href="https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962330.html" target="_blank" rel="noopener">国家统计局</a> / <a href="https://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/202607/t20260706_1442870.html" target="_blank" rel="noopener">教育部</a> / <a href="https://www.mca.gov.cn/" target="_blank" rel="noopener">民政部</a></div>
+      <div class="hint">点图例可以显示或隐藏某一条线；滚轮缩放看局部</div>
+      <div class="src">三条线的指数化对比（各自起点＝100）。终点：出生 38，结婚 54，毕业 227。出生 1996 年起，毕业 2008 年起，结婚 2010 年起——起点不同，只比较方向与斜率。数据：<a href="https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962330.html" target="_blank" rel="noopener">国家统计局</a> / <a href="https://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/202607/t20260706_1442870.html" target="_blank" rel="noopener">教育部</a> / <a href="https://www.mca.gov.cn/" target="_blank" rel="noopener">民政部</a></div>
     </div>
   </div>
 
   <div class="wrap" style="padding-top:20px">
     <div class="stk rv" data-stk>
-      <div class="stk-head">三 条 线 · 三 张 面 孔<span>同一个人生里的三个节点：出生、结婚、毕业。点击下方标签翻页，也可以直接点照片。</span></div>
       <div class="stk-stage">
-        <figure class="stk-card" data-lv="0" data-cap="1978 年，上海一所托儿所。这一屋子孩子今天 48 岁上下——他们出生时，全国一年出生的人口是今天的两倍多。2025 年，这个数字是 <b>792 万</b>。">
+        <figure class="stk-card" data-lv="0" data-cap="1978 年，上海一所托儿所。照片里的孩子如今快五十岁。他们出生时，全国一年出生的人口是现在的两倍多；2025 年，这个数字是 <b>792 万</b>。">
           <img loading="lazy" decoding="async" src="assets/img/nursery1978a.webp" alt="1978年，上海一所托儿所里的孩子" style="object-position:50% 52%">
         </figure>
-        <figure class="stk-card" data-lv="1" data-cap="2025 年 6 月，上海市黄浦区婚姻（收养）登记中心。全国结婚登记 <b>676.5 万对</b>，只有 2013 年峰值 1346.9 万对的一半。">
+        <figure class="stk-card" data-lv="1" data-cap="2025 年 6 月，上海市黄浦区婚姻登记中心。全国结婚登记 <b>676.5 万对</b>，大约只有 2013 年峰值 1346.9 万对的一半。">
           <img loading="lazy" decoding="async" src="assets/img/wedreg_sh.webp" alt="2025年，上海市黄浦区婚姻登记中心门口">
         </figure>
-        <figure class="stk-card" data-lv="2" data-cap="2022 年，一名高中毕业生站在写着「毕业快乐」的黑板前。他若正常升学，2026 年正好是那 <b>1270 万</b>毕业生里的一个——2008 年，这个数字是 559 万。">
+        <figure class="stk-card" data-lv="2" data-cap="2022 年，一名高中毕业生在教室里拍下毕业照。如果正常升学，他会在 2026 年成为 <b>1270 万</b>高校毕业生中的一个；2008 年这个数字是 559 万。">
           <img loading="lazy" decoding="async" src="assets/img/grad2022.webp" alt="2022年，一名高中毕业生站在黑板前" style="object-position:50% 40%">
         </figure>
       </div>
@@ -704,30 +748,29 @@ footer{padding:0 0 120px}
         <div class="stk-cap"></div>
       </div>
       <div class="stk-tabs">
-        <button class="stk-tab on" data-go="0"><span class="k">0 1</span><span class="t">出生</span><span class="s">2067 万 → 792 万</span></button>
-        <button class="stk-tab" data-go="1"><span class="k">0 2</span><span class="t">结婚</span><span class="s">1346.9 万对 → 610.6 万对</span></button>
-        <button class="stk-tab" data-go="2"><span class="k">0 3</span><span class="t">毕业</span><span class="s">559 万 → 1270 万</span></button>
+        <button class="stk-tab on" data-go="0"><span class="k">01</span><span class="t">出生</span><span class="s">2067 万 → 792 万</span></button>
+        <button class="stk-tab" data-go="1"><span class="k">02</span><span class="t">结婚</span><span class="s">1346.9 万对 → 610.6 万对</span></button>
+        <button class="stk-tab" data-go="2"><span class="k">03</span><span class="t">毕业</span><span class="s">559 万 → 1270 万</span></button>
       </div>
       <div class="src">照片：Wikimedia Commons（CC BY-SA 4.0 / CC BY 2.0 / 公有领域）。仅作时代与场景示意，人物与本文数据无对应关系。</div>
     </div>
   </div>
 
-
   <div class="wrap block">
     <div class="chartbox rv">
       <div class="chart" id="c4"></div>
       <div class="detail" id="d4"></div>
-      <div class="hint">点击柱形，查看那一年的结婚与次年出生数据</div>
-      <div class="src">全国结婚登记对数（万对）。2013 年 1346.9 万对是峰值，2024 年 610.6 万对，2025 年回升至 676.5 万对。2021 年数据本次未取得。数据：民政部</div>
+      <div class="hint">点柱形，看那一年的结婚登记和次年出生人口</div>
+      <div class="src">全国结婚登记对数（万对）。2013 年 1346.9 万对见顶，2024 年降到 610.6 万对，2025 年回升到 676.5 万对。2021 年数据未取得。数据：民政部</div>
     </div>
   </div>
 
   <div class="wrap narrow" style="padding-bottom:120px">
     <div class="file rv">
-      <div class="h">2 0 2 6 届 · 一 组 对 照</div>
+      <div class="h">2026 届毕业生和 2043 年的考场</div>
       <div class="c">
-        1270 万毕业生，对应 2004 年前后出生——那年全国出生 1593 万。<br>
-        792 万新生儿，2043 年参加高考。届时高校的招生计划，还停在 1270 万这个量级。
+        2026 届全国高校毕业生 1270 万人，出生于 2004 年前后，那年全国出生 1593 万。<br>
+        2025 年出生的 792 万人，2043 年参加高考。那一年高校的招生规模，大体还会停在 1270 万这个量级。
       </div>
     </div>
   </div>
@@ -735,87 +778,98 @@ footer{padding:0 0 120px}
 
 <figure class="fullimg" id="fimg2">
   <img loading="lazy" decoding="async" src="assets/img/class_after.webp" alt="高中教室">
-  <figcaption class="fcap">一间高三教室，黑板上写着「我爱高考我一定行」。<b>2026 届 1270 万人，是历史上规模最大的一届。</b>他们也是最后一批「出生两千万时代」的孩子。</figcaption>
+  <figcaption class="fcap">一间高三教室，黑板上写着「我爱高考我一定行」。<b>2026 届 1270 万人，是历史上规模最大的一届</b>，也是最后一批出生在两千万时代的孩子。</figcaption>
 </figure>
 
 <section id="cause" data-bg="#EDE8DE">
   <div class="wrap" style="padding-top:150px">
-    <div class="sec-tag rv">肆 · 为 什 么</div>
-    <h2 class="rv">不是「不想生」，<em>是人少了</em></h2>
-    <p class="lede rv">出生人口可以拆成两个乘数：育龄妇女数量 × 生育率。三十年的下降，是这两个数同时往下走的结果。</p>
+    <div class="sec-tag rv">04　原因</div>
+    <h2 class="rv">生得少了，也<em>生得晚了</em></h2>
+    <p class="lede rv">1990 年代每年出生两千多万人，这批人到了生育年龄，每年出生已经只有一千多万。能生的人少了一截。除此之外，结婚在减少、在推迟，养一个孩子的成本也摆在那里。</p>
   </div>
 
   <div class="wrap">
     <div class="cause rv">
       <div class="no">01</div>
       <div>
-        <div class="hh">分母在缩小：能生的人，本身在变少</div>
-        <p>15–49 岁育龄妇女从 2020 年的 3.22 亿降到 2025 年的约 3.06 亿，五年减少约 1600 万。育龄妇女规模在 2011 年就已见顶。</p>
-        <p>这个变量由二十多年前的出生人口决定，<b>任何当期政策都无法改变它</b>。</p>
+        <div class="hh">能生的人，先少了一截</div>
+        <p>1996 年全国出生 2067 万人，2003 年 1599 万。这七年里出生的人，今天 23 到 30 岁，正好处在生育年龄。</p>
+        <p>15–49 岁女性从 2020 年的 3.22 亿降到 2025 年的约 3.06 亿，五年少了约 1600 万。育龄妇女规模在 2011 年就见顶，此后逐年下降。这个数字由二十多年前的出生人口决定，<b>现在的政策改不了</b>。</p>
       </div>
     </div>
 
     <div class="cause rv">
       <div class="no">02</div>
       <div>
-        <div class="hh">结婚在推迟，也在减少</div>
-        <p>结婚登记从 2013 年的 1346.9 万对降到 2024 年的 610.6 万对，降幅 55%。2025 年回升到 676.5 万对，仍未回到十年前的一半。</p>
-        <p>初婚年龄持续推迟，一孩生育年龄随之后移。<b>结婚与生育之间的间隔从 1 年拉长到 2–3 年，同样的结婚数，产出更少的出生。</b></p>
+        <div class="hh">结婚的人少了，时间也更晚</div>
+        <p>结婚登记 2013 年是 1346.9 万对，2024 年降到 610.6 万对，2025 年回升到 676.5 万对，仍不到十年前的一半。</p>
+        <p>2020 年第七次全国人口普查，平均初婚年龄 28.67 岁，比 2010 年的 24.89 岁推迟了 3.78 岁；女性从 24 岁推迟到 27.95 岁。<b>《中国人口和就业统计年鉴 2025》显示，2024 年 30–34 岁青年的未婚率是 20.67%，2010 年只有 9.02%。</b></p>
+        <p>受教育年限变长，毕业后要先站稳脚跟，结婚被往后放，第一次生育也跟着往后。同样的结婚对数，现在对应的是两三年后的出生，中间的时间差被拉长了。</p>
       </div>
     </div>
 
     <div class="cause rv">
       <div class="no">03</div>
       <div>
-        <div class="hh">生育率停在低位，且回升很慢</div>
-        <p>总和生育率约 1.01，更替水平是 2.1。日本、韩国、新加坡都实施过长期现金补贴，没有一个把生育率拉回更替水平。</p>
-        <p>补贴能影响「什么时候生」，很难影响「生几个」。<b>这决定了政策的效果是缓慢的，而分母的下降是确定的。</b></p>
+        <div class="hh">养一个孩子的成本</div>
+        <p>育娲人口《中国生育成本报告 2024》估算，全国家庭把孩子养到 17 岁的平均成本是 53.8 万元，供到本科毕业平均约 68 万元，约相当于人均 GDP 的 6.3 倍。城镇家庭 0–17 岁平均 66.7 万元，农村家庭 36.5 万元。</p>
+        <p>原国家卫计委 2017 年的抽样调查里，育龄妇女不打算再生育的原因排在前三位的是：经济负担重（77.4%）、年龄太大（45.6%）、没人带孩子（33.2%）。</p>
+        <p>2025 年起，3 岁以下孩子每孩每年补贴 3600 元。对照 68 万元的养育成本，这笔钱能覆盖的比例很小。</p>
+      </div>
+    </div>
+
+    <div class="cause rv">
+      <div class="no">04</div>
+      <div>
+        <div class="hh">生育意愿停在低位，补贴回头很慢</div>
+        <p>总和生育率约 1.01，更替水平是 2.1。平均每个女性一生只生一个孩子，下一代人口大约减半。2021 年国家卫健委调查，育龄妇女平均打算生育 1.64 个孩子，比 2017 年的 1.76 个还低。</p>
+        <p>韩国从 2006 年起累计投入大量现金补贴和育儿假，2024 年总和生育率 0.72；日本多年儿童津贴和普惠托育，生育率在 1.2 附近。补贴能影响「什么时候生」，<b>很难把「生几个」拉回更替水平</b>。</p>
+        <p>政策见效的周期以十年计，育龄妇女的减少却是每年都在发生的。两件事叠在一起，出生人口还会继续往下走一段。</p>
       </div>
     </div>
 
     <div class="file rv">
-      <div class="h">名 词 · 总 和 生 育 率</div>
+      <div class="h">总和生育率是什么</div>
       <div class="c">
-        一名女性一生平均生育的孩子数。2.1 是「更替水平」——低于这个数，人口总量最终会减少。<br>
-        中国现在是 1.01。韩国 0.72，日本 1.20，法国 1.68，美国 1.62。<br>
-        <b>把 1.01 拉回 2.1，需要一个女性平均多生一个孩子。</b>
+        一名女性一生平均生育的孩子数。2.1 是更替水平，低于这个数，人口总量最终会减少。<br>
+        2024 年前后：中国 1.01，韩国 0.72，日本 1.20，美国 1.62，法国 1.68。<br>
+        <b>从 1.01 回到 2.1，相当于平均每个女性多生一个孩子。</b>
       </div>
     </div>
   </div>
 
   <div class="wrap narrow" style="padding-top:70px">
-    <div class="sec-tag rv">机 制 · 一 道 乘 法</div>
-    <p class="lede rv" style="margin-bottom:34px">出生人口不是当年的选择，而是「能生的人」乘上「愿意生几个」。前一项，二十年前就写好了。</p>
+    <div class="sec-tag rv">把 2025 年的账算一遍</div>
+    <p class="lede rv" style="margin-bottom:34px">出生人口可以粗略拆成：育龄妇女数 × 总和生育率 ÷ 35 年。把 2025 年的数字代进去，能看出 792 万是怎么来的。</p>
     <div class="read" id="readWhy">
-      <p class="rline">1996 年，全国出生 2067 万人。2003 年，1599 万。这七年里出生的人，今天 23 到 30 岁，正是生育的主力。</p>
-      <p class="rline">育龄妇女规模在 2011 年见顶，此后每年都比上一年少。2020 年到 2025 年，15–49 岁女性从 3.22 亿降到约 3.06 亿。</p>
-      <p class="rline">这不是意外，是算术：今年的育龄妇女，是二十多年前出生的女孩。那一批人少，这一年的出生就少，改不了。</p>
-      <p class="rline">第二项是意愿。总和生育率 1.01，意思是平均每个女性一生只生一个孩子——每过一代人，人数减半。</p>
-      <p class="rline">两项乘在一起，是 792 万。就算明天生育率回到 2.1，出生人口也要再等二十年才能回到两千万，因为能生的人已经少了。</p>
-      <p class="rline final">政策能改变斜率，改不了起点。</p>
+      <p class="rline">3.06 亿育龄女性，总和生育率 1.01，摊在 35 年的生育期里，一年大约对应 883 万个孩子。</p>
+      <p class="rline">实际出生 792 万，比这个数少约 90 万。原因是育龄妇女的年龄结构偏大：二十多岁的女性占比比十年前低了一截。</p>
+      <p class="rline">生育率每变动 0.1，按 3.06 亿女性计算，一年出生大约差 87 万人。</p>
+      <p class="rline">如果生育率能到更替水平 2.1，一年出生约 1836 万人。</p>
+      <p class="rline">过去二十年，低生育率国家里没有一个把生育率从 1 左右拉回 2.1 的先例。</p>
+      <p class="rline final">所以补贴能起多大作用，先要看它能不能把 1.01 往上抬。</p>
     </div>
   </div>
 
   <div class="wrap block">
     <div class="chartbox rv">
-      <div class="lb" style="font-size:15px; letter-spacing:.34em; color:var(--ink3); margin-bottom:22px; margin-top:0">同 一 道 题 · 别 的 国 家 怎 么 答</div>
+      <div class="lb" style="font-size:15px; letter-spacing:.06em; color:var(--ink3); margin-bottom:22px; margin-top:0">几个国家的总和生育率（2024 年前后）</div>
       <div class="chart h360" id="c6"></div>
-      <div class="hint">点击任意条形，查看这个国家的补贴力度与结果</div>
-      <div class="src">总和生育率（每名女性一生平均生育数），2024 年前后。2.1 是更替水平。日本、韩国、新加坡都实施过长期现金补贴，没有一个把生育率拉回更替水平。数据：<a href="https://data.worldbank.org/indicator/SP.DYN.TFRT.IN" target="_blank" rel="noopener">World Bank</a> / 各国统计</div>
+      <div class="hint">点任意条形，看这个国家的情况</div>
+      <div class="src">总和生育率指每名女性一生平均生育的孩子数，2.1 是更替水平。日本、韩国、新加坡都实施过长期现金补贴，没有一个把生育率拉回更替水平。数据：<a href="https://data.worldbank.org/indicator/SP.DYN.TFRT.IN" target="_blank" rel="noopener">World Bank</a> / 各国统计</div>
     </div>
   </div>
 
   <div class="wrap" style="padding-top:20px">
     <div class="stk rv" data-stk>
-      <div class="stk-head">三 个 变 量 · 三 张 照 片<span>分母、婚育时点、生育意愿。三十年的下降，是这三样同时往下走的结果。</span></div>
       <div class="stk-stage">
-        <figure class="stk-card" data-lv="0" data-cap="1978 年，同一系列照片里的另一间托儿所。这批人今天 48 岁，正陆续走出育龄。15–49 岁女性从 2020 年的 3.22 亿降到 2025 年的约 <b>3.06 亿</b>，五年少了 1600 万。">
+        <figure class="stk-card" data-lv="0" data-cap="1978 年，上海另一所托儿所。照片里的孩子今天 48 岁左右，正在陆续离开育龄。2020 到 2025 年，15–49 岁女性从 3.22 亿降到约 <b>3.06 亿</b>。">
           <img loading="lazy" decoding="async" src="assets/img/nursery1978b.webp" alt="1978年，上海一所托儿所里敲铃鼓的女孩" style="object-position:50% 55%">
         </figure>
-        <figure class="stk-card" data-lv="1" data-cap="一场中式婚礼。结婚登记从 2013 年的 1346.9 万对降到 2024 年的 <b>610.6 万对</b>，2025 年回升到 676.5 万对——仍未回到十年前的一半。初婚年龄还在往后移。">
+        <figure class="stk-card" data-lv="1" data-cap="一场中式婚礼。结婚登记从 2013 年的 1346.9 万对降到 2024 年的 <b>610.6 万对</b>，2025 年回到 676.5 万对。">
           <img loading="lazy" decoding="async" src="assets/img/wedding_trad.webp" alt="一场中式婚礼的花轿">
         </figure>
-        <figure class="stk-card" data-lv="2" data-cap="一张清末的母婴合影（公有领域）。一百年前，生育是家族的必选项；今天，它更像一次成本核算。总和生育率 <b>1.01</b>，更替水平是 2.1。">
+        <figure class="stk-card" data-lv="2" data-cap="一张清末的母婴合影（公有领域）。一百年前，生孩子是家庭的必选项；现在更多家庭会先算一笔账。总和生育率 <b>1.01</b>，更替水平是 2.1。">
           <img loading="lazy" decoding="async" src="assets/img/mother_baby.webp" alt="清末的一张母婴合影" style="object-position:50% 42%">
         </figure>
       </div>
@@ -824,49 +878,48 @@ footer{padding:0 0 120px}
         <div class="stk-cap"></div>
       </div>
       <div class="stk-tabs">
-        <button class="stk-tab on" data-go="0"><span class="k">0 1</span><span class="t">分母</span><span class="s">5 年 −1600 万</span></button>
-        <button class="stk-tab" data-go="1"><span class="k">0 2</span><span class="t">结婚</span><span class="s">峰值之后腰斩</span></button>
-        <button class="stk-tab" data-go="2"><span class="k">0 3</span><span class="t">生育率</span><span class="s">1.01 vs 2.1</span></button>
+        <button class="stk-tab on" data-go="0"><span class="k">01</span><span class="t">育龄妇女</span><span class="s">5 年 −1600 万</span></button>
+        <button class="stk-tab" data-go="1"><span class="k">02</span><span class="t">结婚</span><span class="s">1346.9 万对 → 610.6 万对</span></button>
+        <button class="stk-tab" data-go="2"><span class="k">03</span><span class="t">生育率</span><span class="s">1.01 vs 2.1</span></button>
       </div>
       <div class="src">照片：Wikimedia Commons（CC BY-SA 4.0 / CC BY 2.0 / 公有领域）。仅作时代与场景示意。</div>
     </div>
   </div>
 
-
   <div class="wrap narrow timeline">
-    <div class="sec-tag rv">时 间 轴 · 三 十 年 里 的 关 键 节 点</div>
+    <div class="sec-tag rv">三十年里的几个节点</div>
     <div class="tl" id="tl">
       <div class="tl-item"><div class="y">1996</div><div class="t">全国出生 <b>2067 万</b>，此后连续五年超过两千万</div></div>
-      <div class="tl-item"><div class="y">2013</div><div class="t">结婚登记达到峰值 <b>1346.9 万对</b>，此后逐年下降</div></div>
-      <div class="tl-item"><div class="y">2016</div><div class="t">全面二孩落地，出生回升至 <b>1883 万</b>——最后一次反弹</div></div>
-      <div class="tl-item"><div class="y">2020</div><div class="t">出生降至 <b>1202 万</b>，育龄妇女规模持续收缩</div></div>
-      <div class="tl-item"><div class="y">2022</div><div class="t">出生 <b>956 万</b>，首次跌破千万</div></div>
-      <div class="tl-item"><div class="y">2024</div><div class="t">回升至 <b>954 万</b>，被称「止跌」；一年后被推翻</div></div>
-      <div class="tl-item"><div class="y">2025</div><div class="t">出生 <b>792 万</b>，首次跌破 800 万；育儿补贴 3600 元/年全面发放</div></div>
+      <div class="tl-item"><div class="y">2013</div><div class="t">结婚登记 <b>1346.9 万对</b>，历史峰值</div></div>
+      <div class="tl-item"><div class="y">2016</div><div class="t">全面二孩落地，出生回升到 <b>1883 万</b></div></div>
+      <div class="tl-item"><div class="y">2020</div><div class="t">出生降到 <b>1202 万</b>，育龄妇女规模继续收缩</div></div>
+      <div class="tl-item"><div class="y">2022</div><div class="t">出生 <b>956 万</b>，首次跌破一千万</div></div>
+      <div class="tl-item"><div class="y">2024</div><div class="t">回升到 <b>954 万</b>，被不少媒体称为「止跌」</div></div>
+      <div class="tl-item"><div class="y">2025</div><div class="t">出生 <b>792 万</b>，首次跌破 800 万；每孩每年 3600 元育儿补贴开始发放</div></div>
     </div>
   </div>
 </section>
 
 <section id="impact" data-bg="#F7F5F0">
   <div class="wrap" style="padding-top:150px">
-    <div class="sec-tag rv">伍 · 影 响</div>
-    <h2 class="rv">缺口的<em>传导路径</em></h2>
-    <p class="lede rv">人口变化不是均匀到来的。它按学段一级一级往上推——幼儿园最先知道，大学最后知道，中间隔着十八年。</p>
+    <div class="sec-tag rv">05　影响</div>
+    <h2 class="rv">缺口会一路推到<em>就业和养老</em></h2>
+    <p class="lede rv">出生人口下降会先出现在幼儿园，再沿学制往上走，十几年后进入劳动力市场。同一时间，领养老金的人每年还在增加。两头的压力会叠在一起。</p>
   </div>
 
-<div class="narr" id="narr">
+  <div class="narr" id="narr">
     <div class="narr-stage">
       <div class="narr-copy">
-        <div class="narr-year"><small>距 2 0 2 5 年</small><span id="narrYear">3 年</span></div>
+        <div class="narr-year"><small>距 2025 年</small><span id="narrYear">3 年</span></div>
         <h3 class="narr-h" id="narrH">幼儿园</h3>
         <p class="narr-p on" id="narrP"></p>
         <div class="narr-dots" id="narrDots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-        <div class="narr-hint">继续向下滚动 · 缺口一年一年往上推</div>
+        <div class="narr-hint">继续向下滚动，缺口一年一年往上推</div>
       </div>
       <div class="narr-img" id="narrImg">
         <img loading="lazy" decoding="async" class="on" src="assets/img/kinder_rural.webp" alt="湖南一所乡镇幼儿园">
-        <img loading="lazy" decoding="async" src="assets/img/prim2024.webp" alt="2024年，北海侨港华侨小学">
-        <img loading="lazy" decoding="async" src="assets/img/prim2020.webp" alt="2020年，中古友谊小学">
+        <img loading="lazy" decoding="async" src="assets/img/students_cn.webp" alt="一所乡村小学的课堂">
+        <img loading="lazy" decoding="async" src="assets/img/nb_class.webp" alt="宁波一所中学的空教室">
         <img loading="lazy" decoding="async" src="assets/img/class_after.webp" alt="一间高三教室">
         <img loading="lazy" decoding="async" src="assets/img/grad_unnc1.webp" alt="2023年，宁波一所大学的毕业典礼礼堂">
       </div>
@@ -875,106 +928,80 @@ footer{padding:0 0 120px}
   </div>
 
   <div class="wrap" style="padding-top:90px">
-    <div class="sec-tag rv">已 经 在 缩 · 2 0 2 4 → 2 0 2 5</div>
-    <h2 class="rv">传导不是将来时，<em>它已经开始了</em></h2>
-    <p class="lede rv">教育部 2025 年统计公报里，四个指标同时向下。这是缺口抵达学龄之前，系统自己先做的调整——关停、合并、少招。</p>
+    <div class="sec-tag rv">已经出现的收缩</div>
+    <h2 class="rv">有些变化<em>已经在发生</em></h2>
+    <p class="lede rv">教育部 2025 年统计公报里，四项指标同时下降。缺口还没走到学龄，幼儿园和学校先开始调整。</p>
     <div class="slope rv">
       <div class="srow"><div class="sl">幼儿园<span>25.33 万所 → 23.19 万所</span></div><div class="sbar"><i style="--w:70%"></i></div><div class="sv">−8.4%</div></div>
       <div class="srow"><div class="sl">在园幼儿<span>3583.99 万 → 3225.52 万</span></div><div class="sbar"><i style="--w:83%"></i></div><div class="sv">−10.0%</div></div>
       <div class="srow"><div class="sl">小学招生<span>1616.63 万 → 1461.74 万</span></div><div class="sbar"><i style="--w:80%"></i></div><div class="sv">−9.6%</div></div>
       <div class="srow"><div class="sl">小学在校生<span>10584.37 万 → 10178.29 万</span></div><div class="sbar"><i style="--w:32%"></i></div><div class="sv">−3.8%</div></div>
     </div>
-    <div class="hint">横轴按 0–12% 标度，只为看清差异</div>
+    <div class="hint">横轴按 0–12% 标度，只为了看清四条降幅的差别</div>
     <div class="src">一年之内的变化。2025 年幼儿园减少 2.14 万所、在园幼儿减少 358.47 万；小学招生减少 154.89 万、在校生减少 406.08 万。数据：<a href="https://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/202607/t20260706_1442870.html" target="_blank" rel="noopener">教育部《2025 年全国教育事业发展统计公报》</a></div>
   </div>
 
-  <div class="wrap" style="padding-top:20px">
-    <div class="stk rv" data-stk>
-      <div class="stk-head">缺 口 往 上 推<span>同一条传导链上的三个站点，到达时间各不相同。</span></div>
-      <div class="stk-stage">
-        <figure class="stk-card" data-lv="0" data-cap="一所乡村小学的课堂。2025 年出生的 792 万人，2031 年进入小学——比 2016 年那批 1883 万人<b>少了 58%</b>。">
-          <img loading="lazy" decoding="async" src="assets/img/students_cn.webp" alt="一所乡村小学的课堂">
-        </figure>
-        <figure class="stk-card" data-lv="1" data-cap="宁波一所高中的教室。2037 年缺口到达初中，2040 年到高中——校舍和教师编制是按上一批人的规模配的，改起来要十年。">
-          <img loading="lazy" decoding="async" src="assets/img/nb_class.webp" alt="宁波一所高中的空教室">
-        </figure>
-        <figure class="stk-card" data-lv="2" data-cap="2023 年，宁波一所大学的毕业典礼礼堂。2043 年，792 万人该进大学了——而 2026 届是 <b>1270 万人</b>。中间这 478 万人的差，就是空出来的座位。">
-          <img loading="lazy" decoding="async" src="assets/img/grad_unnc1.webp" alt="2023年，宁波一所大学的毕业典礼礼堂">
-        </figure>
-      </div>
-      <div class="stk-meta">
-        <div class="stk-count"><b>01</b> / 03</div>
-        <div class="stk-cap"></div>
-      </div>
-      <div class="stk-tabs">
-        <button class="stk-tab on" data-go="0"><span class="k">0 1</span><span class="t">小学</span><span class="s">2031 年</span></button>
-        <button class="stk-tab" data-go="1"><span class="k">0 2</span><span class="t">中学</span><span class="s">2037 / 2040 年</span></button>
-        <button class="stk-tab" data-go="2"><span class="k">0 3</span><span class="t">大学</span><span class="s">2043 年</span></button>
-      </div>
-      <div class="src">照片：Wikimedia Commons（CC BY-SA 4.0 / CC0）。仅作时代与场景示意，人物与本文数据无对应关系。</div>
-    </div>
+  <div class="wrap narrow" style="padding-top:120px">
+    <h2 class="sub-h rv">就业：人少了，<em>工作就好找吗</em></h2>
+    <p class="rv">2026 届全国高校毕业生 1270 万人，是历史最高的一届。往后看，毕业生规模会跟着出生人口逐年回落：到 2043 年，参加高考的人大约是 792 万，比 2026 届少 478 万。</p>
+    <p class="rv">但找工作这件事，不只看毕业生的数量。2025 年末，16–59 岁劳动年龄人口 85136 万人，占全国 60.6%，比上年还在减少。农民工总量约 3.01 亿人，其中外出务工 1.80 亿，是制造业、建筑业和多数服务业的底子，平均年龄一年比一年大。</p>
+    <p class="rv">需求端同时在变。二十年后，年轻消费者少一半，50 岁以上的人占大头。企业的难处在两头：招工更贵，顾客更少。靠多招人、薄利多销的生意，会最先觉得难做。</p>
+    <p class="rv">教育行业自己的岗位也会变。2025 年全国小学专任教师 645.82 万人，生师比 15.76:1。按这个比例线性推算，小学生减少 1091 万人，对应约 69 万个教师岗位的需求变化。现实里不会一年调整这么多人，但新增招聘会先收缩，师范类毕业生的去向会最早感到变化。</p>
   </div>
 
+  <div class="wrap">
+    <div class="bignums">
+      <div class="rv"><div class="n"><span class="nv" data-n="1270">0</span><span class="u">万人</span></div><div class="l">2026 届全国高校毕业生，历史最高</div></div>
+      <div class="rv"><div class="n"><span class="nv" data-n="8.51" data-dec="2">0</span><span class="u">亿</span></div><div class="l">2025 年末 16–59 岁劳动年龄人口，占全国 60.6%</div></div>
+      <div class="rv"><div class="n"><span style="color:var(--ink3)">≈</span><span class="nv" data-n="69">0</span><span class="u">万</span></div><div class="l">小学生减少 1091 万，按 15.76:1 生师比推算的教师岗位需求变化</div></div>
+    </div>
+    <div class="src" style="margin-bottom:70px">教师需求是按现行生师比的线性推算，只示意量级，不是预测。数据：教育部、国家统计局</div>
+  </div>
+
+  <div class="wrap narrow" style="padding-top:60px">
+    <h2 class="sub-h rv">养老：领钱的人<em>每年多出 476 万</em></h2>
+    <p class="rv">养老保险的账面上还有结余。2025 年基本养老保险基金收入 88657 亿元，支出 77427 亿元，年末累计结余 98459 亿元。变化在两头的人数：城镇职工基本养老保险的参保离退休人员一年增加 476 万，参保在职职工增加 744 万——交钱的人和领钱的人，比例在往不利的方向走。</p>
+    <p class="rv">照护比钱更难补。2025 年末，全国养老机构和设施 39.5 万个、床位 767.9 万张；养老服务从业人员 139.5 万人，其中养老机构职工 68.5 万人，持证护理员占 47.4%。长期护理保险参保 3.09 亿人，享受待遇 192.91 万人，护理服务人员约 40.28 万。与 3.23 亿老年人相比，这张网还很小。</p>
+    <p class="rv">2025 年 1 月起，渐进式延迟法定退休年龄开始实施。它能让缴费年限长一点，却改变不了 1960 年代出生高峰集中老去这件事。</p>
+  </div>
 
   <div class="wrap" style="padding-top:110px">
     <div class="era">
       <div class="era-img slide-l"><img loading="lazy" decoding="async" src="assets/img/seniors_dg.webp" alt="东莞一座公园里晒太阳的老人"></div>
       <div class="era-txt slide-r">
         <div class="yr">9300<span class="u">万</span></div>
-        <div class="lb">老 人 比 孩 子 多 出 的 人 数</div>
+        <div class="lb">老人比孩子多出的人数</div>
         <div class="hh">2025 年末，60 岁及以上 32338 万，0–15 岁 23015 万</div>
-        <p>60 岁及以上占 23.0%，65 岁及以上占 15.9%，0–15 岁只剩 16.4%。三组数字加起来的 14 亿人里，老年人比孩子多了 9323 万。</p>
-        <p>这不是缓慢的坡。1960 年代出生高峰的人口，2025 年 56–65 岁；未来十年，近 1 亿人跨过 65 岁。社保、医疗、照护三套系统的压力会同时到达。</p>
+        <p>60 岁及以上占 23.0%，65 岁及以上占 15.9%，0–15 岁只剩 16.4%。全国 14.05 亿人里，老年人比孩子多了 9323 万。60–64 岁还有将近 1 亿人，未来十年会陆续跨过 65 岁。</p>
       </div>
     </div>
   </div>
 
-  <div class="wrap">
-    <div class="bignums">
-      <div class="rv"><div class="n"><span style="color:var(--ink3)">≈</span><span class="nv" data-n="68">0</span><span class="u">万</span></div><div class="l">按现行 1:16 师生比推算，少 1091 万学生对应的小学教师岗位需求变化</div></div>
-      <div class="rv"><div class="n"><span style="color:var(--ink3)">−</span><span class="nv" data-n="1600">0</span><span class="u">万</span></div><div class="l">五年内减少的育龄妇女规模（2020–2025）</div></div>
-      <div class="rv"><div class="n">7<span class="u">个</span></div><div class="l">2025 年人口自然增长率为正的省份数</div></div>
-    </div>
-    <div class="src" style="margin-bottom:90px">教师需求为线性推算，仅示意量级，非预测</div>
-  </div>
-
-  <div class="wrap narrow" style="padding-top:30px">
-    <div class="file rv">
-      <div class="h">劳 动 力 · 2 0 2 5 年 末</div>
-      <div class="c">
-        16–59 岁人口 <b>85136 万</b>，占全国 60.6%，比上年继续减少。<br>
-        60–64 岁还有约 <b>1 亿</b>人——他们今天仍在工作，十年后全部进入 65 岁以上。
-      </div>
-    </div>
-    <div class="file rv" style="border-left-color:#B8912F">
-      <div class="h">企 业 的 账 · 招 人 变 贵，客 人 变 少</div>
-      <div class="c">
-        2016 年出生 1883 万人，2025 年 792 万。二十年后，进入市场的年轻人少一半，而那时的消费者，一半以上是 50 岁以上。<br>
-        <b>劳动力短缺和需求萎缩会同时发生</b>——这是人口结构变化最难处理的地方，它不像经济周期，可以等它过去。
-      </div>
-    </div>
+  <div class="wrap narrow" style="padding-top:120px">
+    <h2 class="sub-h rv">各地面对的是<em>不同的曲线</em></h2>
+    <p class="rv">同一套生育政策，落到不同省份，面对的人口结构并不一样。2025 年人口自然增长率为正的省份只有 7 个；东北三省的出生率在 2.6‰ 到 3.4‰ 之间，广东连续八年出生人口排第一。</p>
   </div>
 
   <div class="wrap block">
     <div class="chartbox rv">
       <div class="chart h520" id="c5"></div>
       <div class="detail" id="d5"></div>
-      <div class="hint">点击任意省份的条形，与全国平均值对照</div>
+      <div class="hint">点任意省份的条形，和全国平均值对照</div>
       <div class="src">2025 年部分省份出生率（‰）。全国平均 5.63‰。广东 100.3 万，占全国 12.7%，连续八年第一；东北三省整体垫底。数据：<a href="https://www.stats.gov.cn/sj/ndsj/" target="_blank" rel="noopener">《中国统计年鉴 2026》</a></div>
     </div>
   </div>
 
   <figure class="fullimg" id="fimg3">
     <img loading="lazy" decoding="async" src="assets/img/prim2020.webp" alt="2020年，中古友谊小学的校门">
-    <figcaption class="fcap">学校、医院、地铁、体育场，都是按峰值人口修的。北京一所小学的校门——<b>2025 年全国小学在校生仍有 1.02 亿人</b>，仍处在历史高位。这批人 2040 年进大学、2050 年进入劳动市场，到 2060 年，同一套设施的维护成本不变，使用它的人少了一半。</figcaption>
+    <figcaption class="fcap">北京一所小学的校门。学校、医院、地铁、体育场都是按峰值人口修的。<b>2025 年全国小学在校生还有 1.02 亿人</b>，仍处在历史高位。等 2025 年出生的 792 万人 2047 年进入劳动力市场，同一批校舍和设施的维护成本不变，使用的人已经少了一半。</figcaption>
   </figure>
 </section>
 
 <section class="play">
   <div class="wrap">
     <div class="play-in">
-      <div class="lb">互 动 · 你 在 哪 一 届</div>
-      <h3>拖动滑块，找到你的出生年份</h3>
+      <div class="lb">你在哪一届</div>
+      <h3>拖动滑块，找到你出生的年份</h3>
       <input type="range" class="yr-in" id="yr" min="1996" max="2025" value="2000" step="1">
       <div class="yr-scale"><span>1996</span><span>2005</span><span>2015</span><span>2025</span></div>
       <div class="yr-out">
@@ -990,36 +1017,36 @@ footer{padding:0 0 120px}
 
 <section class="lessons" id="end">
   <div class="wrap">
-    <div class="sec-tag rv">启 示</div>
-    <h2 class="rv" style="margin-bottom:60px">三个<em>必须开始算的账</em></h2>
+    <div class="sec-tag rv">06　接下来</div>
+    <h2 class="rv" style="margin-bottom:60px">要改的几件事</h2>
 
     <div class="it rv">
       <div class="no">01</div>
       <div>
-        <div class="hh">教育的账，要按「减少」重算，不是按「增长」</div>
-        <p>过去三十年，中国教育的全部经验都是扩张：建校、扩招、增编。这个经验从 2025 年开始失效。幼儿园的关停已经发生，小学的合并正在发生，中学和大学的调整还没开始。真正难的不是减少，而是<b>减少的同时还要提高质量</b>——班级变小了，是好机会，前提是老师不跟着一起少。</p>
+        <div class="hh">学校先要面对空教室</div>
+        <p>这轮调整里，幼儿园动手最早。2025 年全国幼儿园比上年少 2.14 万所，在园幼儿少 358.47 万。小学也开始了：招生 1461.74 万人，比上年少 154.89 万。接下来十年，少招、合并、转岗会先在县城和人口流出地出现，城市里的学校会晚一点。班变小了，对留下来的学生是好事；对师范毕业生，是更少的岗位。</p>
       </div>
     </div>
 
     <div class="it rv">
       <div class="no">02</div>
       <div>
-        <div class="hh">就业的账，要从「人数」转向「结构」</div>
-        <p>2026 届 1270 万是历史峰值，但它不会一直涨。十八年后，高校面对的是 792 万生源。在那之前，真正的矛盾不是毕业生太多，而是<b>他们所学的专业，与正在收缩的岗位对不上</b>。人口减少不会自动缓解就业，只会让错配更明显地暴露出来。</p>
+        <div class="hh">就业的麻烦会换一种样子</div>
+        <p>过去担心的是人太多、岗位不够。往后二十年的麻烦更像两头挤：一边是每年进入市场的年轻人变少，招工变难；一边是人口老了之后，消费总量和结构一起变，很多行业要先面对客人变少。靠多招人、薄利多销的生意，会最先感到吃力。</p>
       </div>
     </div>
 
     <div class="it rv">
       <div class="no">03</div>
       <div>
-        <div class="hh">养老的账，时间比想象中紧</div>
-        <p>60 岁以上 3.23 亿，比 0–15 岁多出 9300 万。抚养比的恶化不是线性发生的——它会集中在某几个年份陡升，而那几年恰好是 1960 年代出生高峰进入 70 岁的时段。<b>社保、医疗、照护，这三套系统的压力会同时到达。</b></p>
+        <div class="hh">养老的钱和人都紧</div>
+        <p>2025 年养老保险基金还有结余，问题在收支的方向：参保离退休人员一年增加 476 万，参保在职职工增加 744 万，交钱的人相对领钱的人越来越少。护理的人手更缺，养老服务从业人员 139.5 万，要照看 3.23 亿老年人。延迟退休 2025 年开始逐步实施，能缓一部分，但改变不了 1960 年代出生高峰集中老去。</p>
       </div>
     </div>
 
     <p class="rv" style="margin-top:70px; font-size:clamp(24px,2.8vw,34px); line-height:1.8; color:var(--ink); max-width:1000px">
-      792 万不是终点，也不是一次意外。它是三十年前那个两千多万的起点，在时间的作用下必然到达的位置。<br>
-      <b>真正的问题从来不是「为什么少了」，而是「我们按多少人设计的这套系统，准备怎么改」。</b>
+      792 万是 1949 年以来最低的出生人口。它未必是最后一个低点。<br>
+      <b>眼下能做的，是把按「人越来越多」配好的学校、医院、岗位、养老金和照护安排，按真实的人数重新算一遍。</b>
     </p>
   </div>
 </section>
@@ -1027,26 +1054,28 @@ footer{padding:0 0 120px}
 <footer>
   <div class="wrap">
     <div class="foot">
-      <h4>数 据 来 源</h4>
+      <h4>数据来源</h4>
       <ol>
-        <li><a class="ext" href="https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962330.html" target="_blank" rel="noopener">国家统计局《2025 年国民经济和社会发展统计公报》</a>（2026-01-19）：出生 792 万、人口年龄构成</li>
-        <li><a class="ext" href="https://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/202607/t20260706_1442870.html" target="_blank" rel="noopener">教育部《2025 年全国教育事业发展统计公报》</a>（2026-07-06）：幼儿园 23.19 万所、在园幼儿 3225.52 万、小学招生 1461.74 万</li>
-        <li><a class="ext" href="https://www.stats.gov.cn/sj/ndsj/" target="_blank" rel="noopener">国家统计局历年统计公报与《中国统计年鉴》</a>：1996–2025 年出生人口、分省出生率</li>
+        <li><a class="ext" href="https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962330.html" target="_blank" rel="noopener">国家统计局《2025 年国民经济和社会发展统计公报》</a>：出生 792 万、人口年龄构成、16–59 岁人口</li>
+        <li><a class="ext" href="https://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/202607/t20260706_1442870.html" target="_blank" rel="noopener">教育部《2025 年全国教育事业发展统计公报》</a>：幼儿园 23.19 万所、在园幼儿 3225.52 万、小学招生 1461.74 万、小学专任教师 645.82 万</li>
+        <li><a class="ext" href="https://www.stats.gov.cn/sj/ndsj/" target="_blank" rel="noopener">国家统计局历年统计公报与《中国统计年鉴》</a>、<a class="ext" href="https://www.stats.gov.cn/sj/pcsj/" target="_blank" rel="noopener">人口普查资料</a>：1996–2025 年出生人口、分省出生率、平均初婚年龄 28.67 岁</li>
         <li><a class="ext" href="https://www.mca.gov.cn/" target="_blank" rel="noopener">民政部历年民政事业发展统计公报</a>：结婚登记对数（2010–2025）</li>
         <li><a class="ext" href="https://www.moe.gov.cn/jyb_xwfb/xw_fbh/" target="_blank" rel="noopener">教育部高校毕业生规模发布</a>：2008–2027 届毕业生人数</li>
-        <li><a class="ext" href="https://data.worldbank.org/indicator/SP.DYN.TFRT.IN" target="_blank" rel="noopener">World Bank · 总和生育率（SP.DYN.TFRT.IN）</a>：中国 1.01 与各国对比口径</li>
-        <li><a class="ext" href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>：本文全部配图的原始文件与授权信息</li>
+        <li><a class="ext" href="http://www.yuwa.org.cn/" target="_blank" rel="noopener">育娲人口《中国生育成本报告 2024》</a>：0–17 岁养育成本 53.8 万元、到本科约 68 万元</li>
+        <li><a class="ext" href="https://www.mca.gov.cn/n152/n165/c1662004999980012234/attr/456802.pdf" target="_blank" rel="noopener">民政部《2025 年度国家老龄事业发展公报》</a>：养老床位 767.9 万张、养老从业人员 139.5 万、长期护理保险</li>
+        <li><a class="ext" href="https://www.mohrss.gov.cn/" target="_blank" rel="noopener">人社部《2025 年度人力资源和社会保障事业发展统计公报》</a>：养老保险参保与基金收支、离退休人员增量</li>
+        <li><a class="ext" href="https://data.worldbank.org/indicator/SP.DYN.TFRT.IN" target="_blank" rel="noopener">World Bank · 总和生育率</a>、<a class="ext" href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>：各国生育率与全部配图的原始文件、授权信息</li>
       </ol>
       <div class="note">
         口径说明：2016 年出生人口存在 1786 万与 1883 万两个口径（普查修订差异），本页统一采用国家统计局公报口径。
-        结婚登记 2021 年数据在本次检索中未取得，图中折线跨过该年。育龄妇女规模为普查推算值，已标注「约」。
-        带「推算」「折算」字样的内容为量级示意，不构成预测。<br>
-        配图来自 <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>（CC 授权 / 公有领域），为真实历史与现场影像：1978 年北京某幼儿园与上海两所托儿所、
+        结婚登记 2021 年数据未取得，图中折线跨过该年。育龄妇女规模为普查推算值，标注「约」。
+        教师岗位、班级人数、3D 教室学生数均为折算或示意，不构成预测。<br>
+        配图来自 Wikimedia Commons（CC 授权 / 公有领域），为真实历史与现场影像：1978 年北京某幼儿园与上海两所托儿所、
         20 世纪 70 年代少先队入队仪式、2020 年中古友谊小学、2023 年同溪小学、2024 年北海侨港小学、
         2025 年上海市黄浦区婚姻登记中心、一场中式婚礼、一张清末母婴合影、2023 年宁波某大学毕业典礼、
-        2024 年北海侨港小学、一所乡村小学的课堂、2023 年一名高中毕业生的毕业照、某高中高三教室。
+        一所乡村小学的课堂、2023 年一名高中毕业生的毕业照、某高中高三教室、东莞一座公园里的老人。
         图片仅作时代与场景示意，具体人物与本文数据无对应关系。
-        正文数据均来自上述官方发布，未使用 AI 生成或推断任何数值。
+        3D 教室为程序绘制的示意图，不是实景影像。
       </div>
     </div>
   </div>
@@ -1657,11 +1686,11 @@ updYr();
 
 /* ========== 动效库搬运：滚动叙事 ========== */
 var NARR = [
-  {y:'3 年',  h:'幼儿园', p:'2025 年在园幼儿 3225.52 万，一年减少 358.47 万；全国幼儿园 23.19 万所，一年减少 2.14 万所。缺口已经到门口了。'},
-  {y:'6 年',  h:'小学',   p:'2025 年小学招生 1461.74 万，比上年少 154.89 万；在校生 1.02 亿，比上年少 406 万。小学的收缩已经开始。'},
-  {y:'12 年', h:'初中',   p:'2025 年初中在校生 5509.34 万、招生 1852.81 万。2037 年，2025 年出生的这批人进入初中。'},
-  {y:'15 年', h:'高中',   p:'普通高中在校生 3039.50 万，招生 1074.93 万。2040 年，缺口到达高中。'},
-  {y:'18 年', h:'大学',   p:'2025 年高等教育在学总规模 4872.57 万。2043 年，792 万人该进大学——2026 届是 1270 万。'}
+  {y:'3 年',  h:'幼儿园', p:'2025 年，全国幼儿园在园幼儿 3225.52 万人，比上年少 358.47 万；幼儿园 23.19 万所，一年少了 2.14 万所。'},
+  {y:'6 年',  h:'小学',   p:'2025 年小学招生 1461.74 万人，比上年少 154.89 万；在校生 1.02 亿，比上年少 406 万。'},
+  {y:'12 年', h:'初中',   p:'2025 年初中在校生 5509.34 万人，招生 1852.81 万。2025 年出生的这批人，2037 年进初中。'},
+  {y:'15 年', h:'高中',   p:'普通高中在校生 3039.50 万人，招生 1074.93 万。2040 年，缺口到高中。'},
+  {y:'18 年', h:'大学',   p:'高等教育在学总规模 4872.57 万人。2043 年，792 万人该上大学；2026 届是 1270 万。'}
 ];
 (function(){
   var root = document.getElementById('narr');
@@ -1719,8 +1748,8 @@ var NARR = [
 /* ========== 动效库搬运：侧边跟随导航 ========== */
 (function(){
   var secs = [
-    ['intro','引言'],['thirty','三十年'],['era','四间教室'],['three','三条线'],
-    ['cause','为什么'],['impact','影响'],['end','启示']
+    ['intro','引言'],['thirty','三十年'],['era','教室'],['three','三条线'],
+    ['cause','原因'],['impact','影响'],['end','启示']
   ].map(function(x){ return [document.getElementById(x[0]), x[1]]; }).filter(function(x){ return x[0]; });
   if(secs.length < 3) return;
 
@@ -1763,5 +1792,246 @@ var NARR = [
 
 })();
 </script>
+
+<script>
+/* ========== 3D 教室视窗：按年份切换学生密度（程序绘制，示意） ========== */
+(function(){
+  var root = document.getElementById('c3d');
+  if(!root) return;
+  var cv = document.getElementById('c3dCanvas');
+  if(!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  var stage = document.getElementById('c3dStage');
+  var btns = [].slice.call(document.querySelectorAll('#c3dBtns button'));
+  var yearEl = document.getElementById('c3dYear');
+  var seatEl = document.getElementById('c3dSeat');
+  var capEl  = document.getElementById('c3dCap');
+
+  var DATA = [
+    {y:'1970 年代', seats:60, cap:'1970 年代全国一年出生两千多万人。60 个座位坐满，不少学校还要分上下午两批上课。'},
+    {y:'2000', seats:53, cap:'2000 年出生 1771 万人。按同一比例，60 个座位坐 53 人，最后一排空着。'},
+    {y:'2016', seats:56, cap:'2016 年全面二孩，出生 1883 万人。座位坐 56 人，这是最后一次接近满员。'},
+    {y:'2020', seats:36, cap:'2020 年出生 1202 万人。60 个座位坐 36 人，后四排空了。'},
+    {y:'2025', seats:24, cap:'2025 年出生 792 万人。同一间教室坐 24 人，空出 36 个座位。'}
+  ];
+
+  var ROWS = 10, COLS = 6, TOTAL = ROWS * COLS;
+  var cur = 0, shown = DATA[0].seats, target = DATA[0].seats;
+  var dragPan = 0, startX = 0, startPan = 0, dragging = false;
+  var W = 0, H = 0, dpr = 1, visible = false, lastTs = 0, raf = null;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function measure(){
+    var r = stage.getBoundingClientRect();
+    W = Math.max(280, Math.round(r.width));
+    H = Math.max(220, Math.round(r.height));
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    draw(0);
+  }
+
+  function rr(x, y, w, h, r){
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function draw(ts){
+    if(!W || !H) return;
+    var t = ts || 0;
+    var sway = reduce ? 0 : Math.sin(t * 0.00045) * 0.09;
+    var pv = Math.max(-1.25, Math.min(1.25, dragPan + sway));
+    var horizon = H * 0.34;
+    var wallW = W * 0.60, wallH = H * 0.42;
+    var wx = W * 0.5 + pv * W * 0.05 - wallW / 2;
+    var wy = horizon - wallH * 0.72;
+
+    /* 天花板 */
+    ctx.fillStyle = '#E7DECF';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#EFE7D9';
+    ctx.beginPath();
+    ctx.moveTo(0, 0); ctx.lineTo(W, 0); ctx.lineTo(wx + wallW, wy); ctx.lineTo(wx, wy);
+    ctx.closePath(); ctx.fill();
+    /* 侧墙 */
+    ctx.fillStyle = '#EBE2D3';
+    ctx.beginPath();
+    ctx.moveTo(0, 0); ctx.lineTo(wx, wy); ctx.lineTo(wx, wy + wallH); ctx.lineTo(0, H);
+    ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(W, 0); ctx.lineTo(wx + wallW, wy); ctx.lineTo(wx + wallW, wy + wallH); ctx.lineTo(W, H);
+    ctx.closePath(); ctx.fill();
+    /* 后墙 */
+    ctx.fillStyle = '#F4EDE0';
+    ctx.fillRect(wx, wy, wallW, wallH);
+    /* 地板 */
+    ctx.fillStyle = '#CDBFA8';
+    ctx.beginPath();
+    ctx.moveTo(wx, wy + wallH); ctx.lineTo(wx + wallW, wy + wallH);
+    ctx.lineTo(W + 80, H); ctx.lineTo(-80, H);
+    ctx.closePath(); ctx.fill();
+    /* 地板砖缝（纵深线） */
+    ctx.strokeStyle = 'rgba(23,21,18,.05)'; ctx.lineWidth = 1;
+    for(var gi = 0; gi <= 6; gi++){
+      var gx1 = wx + wallW * gi / 6;
+      var gx2 = -80 + (W + 160) * gi / 6;
+      ctx.beginPath(); ctx.moveTo(gx1, wy + wallH); ctx.lineTo(gx2, H); ctx.stroke();
+    }
+
+    /* 黑板 */
+    var bw = wallW * 0.42, bh = wallH * 0.30;
+    var bx = wx + wallW * 0.5 - bw / 2, by = wy + wallH * 0.14;
+    ctx.fillStyle = '#2E3A32';
+    rr(bx, by, bw, bh, 3); ctx.fill();
+    ctx.strokeStyle = 'rgba(243,236,223,.45)'; ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(bx + bw * 0.1, by + bh * 0.52);
+    ctx.lineTo(bx + bw * 0.9, by + bh * 0.52);
+    ctx.stroke();
+
+    /* 后墙两侧的窗 */
+    function win(x, y, w, h){
+      ctx.fillStyle = '#FCF8EE';
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = 'rgba(23,21,18,.25)'; ctx.lineWidth = 1;
+      ctx.strokeRect(x, y, w, h);
+      ctx.beginPath();
+      ctx.moveTo(x + w / 2, y); ctx.lineTo(x + w / 2, y + h);
+      ctx.moveTo(x, y + h / 2); ctx.lineTo(x + w, y + h / 2);
+      ctx.stroke();
+    }
+    win(wx + wallW * 0.055, by, wallW * 0.19, bh * 0.92);
+    win(wx + wallW * 0.755, by, wallW * 0.19, bh * 0.92);
+
+    /* 讲台 */
+    var podW = wallW * 0.11;
+    ctx.fillStyle = '#8D7A5D';
+    rr(wx + wallW * 0.5 - podW / 2, wy + wallH - wallH * 0.13, podW, wallH * 0.13, 2);
+    ctx.fill();
+
+    /* 课桌与学生：远排先画，近排后画。每排的学生在行内均匀分开坐 */
+    var total = Math.max(0, Math.min(TOTAL, shown));
+    for(var r = ROWS - 1; r >= 0; r--){
+      var p = (r + 0.5) / ROWS;
+      var sc = 1 - 0.66 * Math.pow(p, 0.95);
+      var y = horizon + (H - horizon) * Math.pow(1 - p, 1.55) * 0.93;
+      var rowX = W * 0.5 + pv * W * 0.045 * sc;
+      var cell = W * 0.148 * sc;
+      var dw = cell * 0.58, dh = Math.max(2.2, H * 0.022 * sc);
+
+      var rStart = Math.round(r * total / ROWS);
+      var rEnd = Math.round((r + 1) * total / ROWS);
+      var nRow = rEnd - rStart;
+      var occCols = {};
+      for(var j = 0; j < nRow; j++){
+        var cj = (Math.round((j + 0.5) * COLS / nRow - 0.5) + r) % COLS;
+        occCols[cj] = 1;
+      }
+
+      for(var c = 0; c < COLS; c++){
+        var x = rowX + (c - (COLS - 1) / 2) * cell;
+        var occ = occCols[c] === 1;
+
+        /* 课桌 */
+        ctx.fillStyle = occ ? '#9B8364' : 'rgba(155,131,100,.30)';
+        rr(x - dw / 2, y - dh, dw, dh, dh * 0.35); ctx.fill();
+        /* 桌腿 */
+        ctx.strokeStyle = occ ? 'rgba(23,21,18,.42)' : 'rgba(23,21,18,.13)';
+        ctx.lineWidth = Math.max(1, 1.6 * sc);
+        ctx.beginPath();
+        ctx.moveTo(x - dw * 0.38, y); ctx.lineTo(x - dw * 0.38, y + dh * 1.5);
+        ctx.moveTo(x + dw * 0.38, y); ctx.lineTo(x + dw * 0.38, y + dh * 1.5);
+        ctx.stroke();
+
+        /* 学生 */
+        if(occ){
+          var baseY = y - dh * 1.1;
+          var headR = Math.max(1.6, cell * 0.088);
+          var shW = cell * 0.30, shH = Math.max(2.6, cell * 0.30);
+          ctx.fillStyle = '#2A2621';
+          rr(x - shW / 2, baseY - shH, shW, shH, shH * 0.42); ctx.fill();
+          ctx.beginPath(); ctx.arc(x, baseY - shH - headR * 0.85, headR, 0, 6.2832); ctx.fill();
+          /* 红领巾 */
+          ctx.fillStyle = 'rgba(155,45,31,.85)';
+          ctx.beginPath();
+          ctx.moveTo(x - shW * 0.22, baseY - shH * 0.95);
+          ctx.lineTo(x, baseY - shH * 0.55);
+          ctx.lineTo(x + shW * 0.22, baseY - shH * 0.95);
+          ctx.closePath(); ctx.fill();
+        }
+      }
+    }
+
+    /* 老师（站在黑板前） */
+    var tx = wx + wallW * 0.5 - bw * 0.34, ty = wy + wallH - wallH * 0.12;
+    var ts2 = 0.42;
+    ctx.fillStyle = '#3A342C';
+    rr(tx - 9 * ts2, ty - 62 * ts2, 18 * ts2, 44 * ts2, 6 * ts2); ctx.fill();
+    ctx.beginPath(); ctx.arc(tx, ty - 68 * ts2, 9 * ts2, 0, 6.2832); ctx.fill();
+
+    if(seatEl) seatEl.textContent = String(Math.round(shown));
+  }
+
+  function tick(ts){
+    raf = requestAnimationFrame(tick);
+    if(!visible) return;
+    if(!lastTs){ lastTs = ts; return; }
+    if(ts - lastTs < 30) return;
+    var dt = Math.min(90, ts - lastTs);
+    lastTs = ts;
+    var k = 1 - Math.exp(-dt / 150);
+    shown += (target - shown) * k;
+    if(Math.abs(target - shown) < 0.02) shown = target;
+    draw(ts);
+  }
+
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      cur = +b.getAttribute('data-i');
+      var d = DATA[cur];
+      target = d.seats;
+      btns.forEach(function(x, i){
+        x.classList.toggle('on', i === cur);
+        x.setAttribute('aria-selected', i === cur ? 'true' : 'false');
+      });
+      if(yearEl) yearEl.textContent = d.y;
+      if(capEl) capEl.textContent = d.cap;
+    });
+  });
+
+  /* 拖动转视角（只在视窗内，不抢页面竖向滚动） */
+  stage.addEventListener('pointerdown', function(e){
+    dragging = true; startX = e.clientX; startPan = dragPan;
+    stage.classList.add('dragging');
+    if(stage.setPointerCapture) stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove', function(e){
+    if(!dragging) return;
+    dragPan = Math.max(-1, Math.min(1, startPan + (e.clientX - startX) / W * 2.4));
+  });
+  function endDrag(){ dragging = false; stage.classList.remove('dragging'); }
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+  stage.addEventListener('lostpointercapture', endDrag);
+
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }, {threshold:.15}).observe(root);
+  } else { visible = true; }
+
+  window.addEventListener('resize', function(){
+    clearTimeout(measure._t);
+    measure._t = setTimeout(measure, 180);
+  });
+
+  measure();
+  raf = requestAnimationFrame(tick);
+})();
+</script>
+
 </body>
 </html>
